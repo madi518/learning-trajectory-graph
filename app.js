@@ -120,23 +120,27 @@
   }
 
   function topologicalOrder(required) {
-    const indegree = new Map([...required].map(id => [id, 0]));
-    edges.forEach(([from, to]) => {
-      if (required.has(from) && required.has(to)) indegree.set(to, indegree.get(to) + 1);
-    });
-    const queue = [...required].filter(id => indegree.get(id) === 0);
+    const visited = new Set();
+    const active = new Set();
     const order = [];
-    while (queue.length) {
-      const current = queue.shift();
-      order.push(current);
+
+    function visit(current) {
+      if (active.has(current)) {
+        throw new Error("Графта цикл анықталды. Қайшылықты пререквизиттерді түзету керек.");
+      }
+      if (visited.has(current)) return;
+
+      active.add(current);
       adjacency.get(current).forEach(next => {
-        if (!required.has(next)) return;
-        indegree.set(next, indegree.get(next) - 1);
-        if (indegree.get(next) === 0) queue.push(next);
+        if (required.has(next)) visit(next);
       });
+      active.delete(current);
+      visited.add(current);
+      order.push(current);
     }
-    if (order.length !== required.size) throw new Error("Графта цикл анықталды. Оқу ретін құру мүмкін емес.");
-    return order;
+
+    required.forEach(visit);
+    return order.reverse();
   }
 
   function shortestRootPath(required, goalId) {
@@ -320,7 +324,8 @@
       renderPlan(order, goalId, required);
       const path = shortestRootPath(required, goalId);
       const pathText = path.map(id => topicById.get(id).name).join(" → ");
-      document.getElementById("planStatus").title = "BFS: " + pathText;
+      document.getElementById("shortestPath").textContent = pathText;
+      document.getElementById("shortestPath").setAttribute("aria-label", "BFS бойынша ең қысқа жол: " + pathText);
       drawGraph(required, goalId);
     } catch (error) {
       learningSteps.replaceChildren();
