@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a2c">
+  <meta name="description" content="Графтар теориясы арқылы оқушының жеке оқу траекториясын құратын интерактивті платформа.">
+  <title>Оқу жолы — жеке оқу траекториясы</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Оқу жолы басты бет">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M7 8.5 16 4l9 4.5v15L16 28l-9-4.5v-15Z" stroke="currentColor" stroke-width="1.8"/><path d="m7.5 9 8.5 4.5L24.5 9M16 13.5V27" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="8.5" r="2.2" fill="#9EE7C2"/><circle cx="25" cy="8.5" r="2.2" fill="#9EE7C2"/><circle cx="16" cy="13.5" r="2.2" fill="#9EE7C2"/></svg>
+      </span>
+      <span><strong>ОҚУ ЖОЛЫ</strong><small>GRAPH LEARNING</small></span>
+    </a>
+    <nav class="topnav" aria-label="Негізгі навигация">
+      <a href="#planner">Оқу жоспарым</a>
+      <a href="#graph-section">Тақырыптар графы</a>
+      <a href="#about">Жоба туралы</a>
+    </nav>
+    <span class="class-tag">11-СЫНЫП · ДЕМО</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> ГРАФТАР ТЕОРИЯСЫ · БІЛІМ БЕРУ</div>
+        <h1>Өз оқу жолыңды<br><em>өзің құр.</em></h1>
+        <p>Қандай тақырыптарды білетініңді белгіле. Мақсатыңды таңда. Платформа қажетті пререквизиттерді ескеріп, келесі қадамыңды ұсынады.</p>
+        <a class="hero-link" href="#planner">Оқу жоспарын құру <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-node node-a">Алгебра</div><div class="hero-node node-b">Функция</div>
+        <div class="hero-node node-c">Туынды</div><div class="hero-node node-d">Мақсат</div>
+        <svg viewBox="0 0 430 270" class="hero-lines"><path d="M95 68 208 115 320 64M208 115 167 218M208 115 320 207" /><path d="M95 68 167 218" stroke-dasharray="4 7"/></svg>
+        <div class="hero-center"><span>YOUR</span><strong>PATH</strong><small>14 TOPICS · 14 LINKS</small></div>
+      </div>
+    </section>
+
+    <section class="intro-row" id="planner">
+      <div><div class="section-kicker">01 / ЖЕКЕ ЖОСПАР</div><h2>Оқу траекторияң</h2></div>
+      <p>Пререквизиттер — келесі тақырыпты түсіну үшін алдын ала қажет білім.</p>
+    </section>
+
+    <section class="workspace">
+      <aside class="panel knowledge-panel">
+        <div class="panel-heading">
+          <div><span class="mini-label">СЕНІҢ БАСТАПҚЫ ДЕҢГЕЙІҢ</span><h3>Мен білетін тақырыптар</h3></div>
+          <span class="panel-icon">✓</span>
+        </div>
+        <p class="helper">Меңгерген тақырыптарыңды белгіле. Белгіленгендері жоспарда қайталанбайды.</p>
+        <div class="topic-list" id="topicChecklist">
+          <p class="loading">Тақырыптар жүктелуде…</p>
+        </div>
+        <div class="knowledge-footer">
+          <span id="knownCount">0 тақырып белгіленді</span>
+          <button class="text-button" id="clearKnown" type="button">Тазарту</button>
+        </div>
+        <div class="save-note"><span class="save-dot"></span> Өзгерістер осы браузерде сақталады</div>
+      </aside>
+
+      <div class="right-column">
+        <section class="panel goal-panel">
+          <div class="goal-top">
+            <div><span class="mini-label">02 / МАҚСАТТЫ ТАҢДА</span><h3>Қай тақырыпты меңгергің келеді?</h3></div>
+            <span class="step-number">02</span>
+          </div>
+          <div class="goal-controls">
+            <label class="select-wrap" for="goalSelect"><span class="sr-only">Мақсатты тақырып</span>
+              <select id="goalSelect"></select>
+              <span class="select-chevron" aria-hidden="true">⌄</span>
+            </label>
+            <button id="buildPlan" class="primary-button" type="button">Жоспар құру <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="goal-hint"><span class="hint-star">✳</span> Жоспар тек таңдалған мақсатқа қажет тақырыптарды қамтиды.</div>
+        </section>
+
+        <section class="panel plan-panel" aria-live="polite">
+          <div class="plan-heading">
+            <div><span class="mini-label">03 / СЕНІҢ НӘТИЖЕҢ</span><h3>Ұсынылған оқу реті</h3></div>
+            <span class="status-pill" id="planStatus">Есептелді</span>
+          </div>
+          <div class="progress-summary">
+            <div><strong id="progressText">0%</strong><span id="progressCaption">0 / 0 тақырып меңгерілген</span></div>
+            <div class="progress-track"><span id="progressBar"></span></div>
+          </div>
+          <div id="nextStep" class="next-step"></div>
+          <ol class="learning-steps" id="learningSteps"></ol>
+          <div class="path-empty" id="pathEmpty" hidden>Бұл мақсатқа қажет барлық тақырыпты белгілеп қойғансың. Керемет!</div>
+        </section>
+      </div>
+    </section>
+
+    <section class="graph-section" id="graph-section">
+      <div class="intro-row graph-intro">
+        <div><div class="section-kicker">04 / МАТЕМАТИКАЛЫҚ МОДЕЛЬ</div><h2>Тақырыптар графы</h2></div>
+        <p>Әр түйін — тақырып. Бағытталған сызық — бір тақырыпты екіншісінен бұрын оқу керек екенін білдіреді.</p>
+      </div>
+      <div class="panel graph-panel">
+        <div class="graph-toolbar">
+          <div class="legend">
+            <span><i class="legend-dot dot-done"></i>Меңгерілген</span>
+            <span><i class="legend-dot dot-needed"></i>Оқу керек</span>
+            <span><i class="legend-dot dot-goal"></i>Мақсат</span>
+            <span><i class="legend-dot dot-muted"></i>Басқа тақырып</span>
+          </div>
+          <span class="graph-count">V = 14 <b>·</b> E = 14</span>
+        </div>
+        <div class="graph-scroll">
+          <svg id="topicGraph" class="topic-graph" viewBox="0 0 1430 440" role="img" aria-label="Оқу тақырыптарының бағытталған графы">
+            <text x="30" y="40" fill="#7d8a9e">Граф жүктелуде…</text>
+          </svg>
+        </div>
+        <div class="graph-caption"><span class="arrow-caption">→</span> Бағыт пререквизиттен келесі тақырыпқа қарай көрсетіледі. Графта цикл болмауы керек.</div>
+      </div>
+    </section>
+
+    <section class="method-row" id="about">
+      <div class="method-intro"><div class="section-kicker">05 / АЛГОРИТМДЕР</div><h2>Мұның артында не тұр?</h2><p>Платформа екі граф алгоритмін пайдаланады. Әрқайсысының өз міндеті бар.</p></div>
+      <article class="method-card"><span class="method-tag">DFS · O(V + E)</span><h3>Толық оқу ретін құру</h3><p>Тереңдік бойынша іздеу және топологиялық сұрыптау пререквизиттерді бұзбайтын оқу ретін жасайды. Цикл болса, қайшылықты анықтайды.</p></article>
+      <article class="method-card"><span class="method-tag">BFS · O(V + E)</span><h3>Ең қысқа жолды табу</h3><p>Ені бойынша іздеу салмақталмаған графта екі тақырып арасындағы қабырғалар саны ең аз тәуелділік тізбегін табады.</p></article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">◈</span><span><strong>ОҚУ ЖОЛЫ</strong><small>ГРАФТАР ТЕОРИЯСЫ ЖОБАСЫ</small></span></a>
+    <span>Демонстрациялық модель · 11-сынып</span>
+    <a href="https://github.com/madi518/learning-trajectory-graph" target="_blank" rel="noreferrer">GitHub репозиторий ↗</a>
+  </footer>
+  <noscript><div class="noscript">Бұл платформа жұмыс істеуі үшін браузерде JavaScript қосулы болуы керек.</div></noscript>
+</body>
+</html>
